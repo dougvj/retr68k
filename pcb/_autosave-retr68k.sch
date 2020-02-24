@@ -1,0 +1,115 @@
+EESchema Schematic File Version 4
+EELAYER 30 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title ""
+Date ""
+Rev ""
+Comp ""
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$Comp
+L CPU_NXP_68000:68000D CPU
+U 1 1 5E54FF38
+P 1700 3150
+F 0 "CPU" H 1700 5731 50  0000 C CNN
+F 1 "68000D" H 1700 5640 50  0000 C CNN
+F 2 "Package_DIP:DIP-64_W22.86mm" H 1700 3150 50  0001 C CNN
+F 3 "https://www.nxp.com/docs/en/reference-manual/MC68000UM.pdf" H 1700 3150 50  0001 C CNN
+	1    1700 3150
+	1    0    0    -1  
+$EndComp
+$Comp
+L Memory_EPROM:27C040 ROMHIGH
+U 1 1 5E550B3F
+P 4250 2100
+F 0 "ROMHIGH" H 4250 3581 50  0000 C CNN
+F 1 "27C040" H 4250 3490 50  0000 C CNN
+F 2 "Package_DIP:DIP-32_W15.24mm" H 4250 2100 50  0001 C CNN
+F 3 "http://ww1.microchip.com/downloads/en/devicedoc/doc0189.pdf" H 4250 2100 50  0001 C CNN
+	1    4250 2100
+	1    0    0    -1  
+$EndComp
+$Comp
+L Memory_EPROM:27C040 ROMLOW
+U 1 1 5E552DB1
+P 4250 5150
+F 0 "ROMLOW" H 4250 6631 50  0000 C CNN
+F 1 "27C040" H 4250 6540 50  0000 C CNN
+F 2 "Package_DIP:DIP-32_W15.24mm" H 4250 5150 50  0001 C CNN
+F 3 "http://ww1.microchip.com/downloads/en/devicedoc/doc0189.pdf" H 4250 5150 50  0001 C CNN
+	1    4250 5150
+	1    0    0    -1  
+$EndComp
+$Comp
+L Memory_RAM:AS6C4008-55PCN RAMHIGH
+U 1 1 5E5574AD
+P 6250 1900
+F 0 "RAMHIGH" H 6250 3181 50  0000 C CNN
+F 1 "AS6C4008-55PCN" H 6250 3090 50  0000 C CNN
+F 2 "Package_DIP:DIP-32_W15.24mm" H 6250 2000 50  0001 C CNN
+F 3 "https://www.alliancememory.com/wp-content/uploads/pdf/AS6C4008.pdf" H 6250 2000 50  0001 C CNN
+	1    6250 1900
+	1    0    0    -1  
+$EndComp
+$Comp
+L Memory_RAM:AS6C4008-55PCN RAMLOW
+U 1 1 5E55A65E
+P 6250 4950
+F 0 "RAMLOW" H 6250 6231 50  0000 C CNN
+F 1 "AS6C4008-55PCN" H 6250 6140 50  0000 C CNN
+F 2 "Package_DIP:DIP-32_W15.24mm" H 6250 5050 50  0001 C CNN
+F 3 "https://www.alliancememory.com/wp-content/uploads/pdf/AS6C4008.pdf" H 6250 5050 50  0001 C CNN
+	1    6250 4950
+	1    0    0    -1  
+$EndComp
+$Comp
+L Interface:68901_PLCC MULTIPERIPHERAL
+U 1 1 5E55F778
+P 9450 2450
+F 0 "MULTIPERIPHERAL" H 9450 4331 50  0000 C CNN
+F 1 "MC68901P1" H 9450 4240 50  0000 C CNN
+F 2 "Package_DIP:DIP-48_W15.24mm_LongPads" H 9450 2450 50  0001 C CNN
+F 3 "" H 9450 2450 50  0001 C CNN
+	1    9450 2450
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:+5V #PWR?
+U 1 1 5E5D0549
+P 10050 5750
+F 0 "#PWR?" H 10050 5600 50  0001 C CNN
+F 1 "+5V" H 10065 5923 50  0000 C CNN
+F 2 "" H 10050 5750 50  0001 C CNN
+F 3 "" H 10050 5750 50  0001 C CNN
+	1    10050 5750
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR?
+U 1 1 5E5D11F1
+P 9850 5750
+F 0 "#PWR?" H 9850 5500 50  0001 C CNN
+F 1 "GND" H 9855 5577 50  0000 C CNN
+F 2 "" H 9850 5750 50  0001 C CNN
+F 3 "" H 9850 5750 50  0001 C CNN
+	1    9850 5750
+	1    0    0    -1  
+$EndComp
+$Comp
+L Connector:Bus_ISA_16bit J?
+U 1 1 5E5D1A0B
+P 13250 3350
+F 0 "J?" H 13250 6117 50  0000 C CNN
+F 1 "Bus_ISA_16bit" H 13250 6026 50  0000 C CNN
+F 2 "" H 13250 3400 50  0001 C CNN
+F 3 "https://en.wikipedia.org/wiki/Industry_Standard_Architecture" H 13250 3400 50  0001 C CNN
+	1    13250 3350
+	1    0    0    -1  
+$EndComp
+$EndSCHEMATC

@@ -1,0 +1,37 @@
+Name     isa_controller ;
+PartNo   00 ;
+Date     2/21/2020 ;
+Revision 01 ;
+Designer Engineer ;
+Company  60008009 ;
+Assembly None ;
+Location  ;
+Device   g22v10 ;
+
+/* *************** INPUT PINS *********************/
+PIN   1  = CLK;
+PIN   2  = A0 ;
+PIN   3  = IO_SEL;
+PIN   4  = ISA_SEL;
+PIN   5  = A20;
+PIN   6  = IOCS16 ;
+PIN   7  = MEMCS16 ; 
+PIN   8  = NOWS ;
+PIN   9  = SBHE;
+PIN   10  = AS ;
+PIN   11 =  RW;
+PIN   12 = ;
+PIN   13 = ;
+/* *************** OUTPUT PINS *********************/
+PIN   14  = DIR      ;
+PIN   15  = HOE      ;  
+PIN   16  = LOE      ;
+PIN   17  = SBH      ;
+PIN   18  = DTACK    ;
+PIN   19  = IOW      ;
+PIN   20  = IOR      ;
+PIN   21  = MEMW    ;
+PIN   22  = MEMR    ;
+
+
+

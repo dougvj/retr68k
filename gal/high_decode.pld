@@ -1,0 +1,54 @@
+Name     high_decode ;
+PartNo   00 ;
+Date     2/21/2020 ;
+Revision 01 ;
+Designer Engineer ;
+Company  60008009 ;
+Assembly None ;
+Location  ;
+Device   g22v10 ;
+
+/* *************** INPUT PINS *********************/
+PIN   1  = RW   ;
+PIN   2  = !UDS ;
+PIN   3  = !LDS ;
+PIN   4  = A23  ;
+PIN   5  = A22  ;
+PIN   6  = A21  ;
+PIN   7  = A20  ; 
+PIN   8  = A19  ;
+PIN   9  = A18  ;
+PIN   10  = A17  ;
+PIN   11 =  A16  ;
+/* *************** OUTPUT PINS *********************/
+PIN   14  = !ROM_OE       ;
+PIN   15  = !RAM_OE       ;   
+PIN   16  = !RAM_U_WR     ;
+PIN   17  = !RAM_L_WR     ;
+PIN   18  = !PERIPH_SEL   ;
+PIN   19  = !ISA_SEL      ;
+PIN   20  = A0            ;
+PIN   21  = !ISA_IO_SEL   ;
+PIN   22  = !BERR         ;
+PIN   23  = !DTACK        ;
+ROM         = !A23 & !A22 & !A21 & !A20             ;
+ROM_OE      = ROM & RW                              ; /* 000000 -> 100000 */
+RAM         = !A23 & !A22 & !A21 &  A20             ; /* 100000 -> 200000 */
+WR_L        = !RW & LDS                             ;
+WR_U        = !RW & UDS                             ;
+RAM_OE      = RAM & RW                              ; 
+RAM_U_WR    = RAM & WR_U                            ;       
+RAM_L_WR    = RAM & WR_L                            ;       
+PERIPH_SEL  =  A23 &  A22 &  !A21 & A20 & 
+               A19 &  A18 &  A17 &  A16    ; /* DF0000 -> DFFFFF */
+ISA_IO_SEL  =  A23 &  A22 &  A21 & !A20 & 
+              !A19 & !A18 & !A17 & !A16    ; /* D00000 -> D0FFFF */
+ISA_SEL     = A23 &  A22 &  A21            ; /* E00000 -> EFFFFF  Lower 1M on x86 */
+                                             /* F00000 -> FFFFFF  15M to 16M Mem hole on x86 */
+BERR = 'b'1;
+BERR.OE        = !ROM_OE & !RAM_OE & !RAM_U_WR & !RAM_L_WR & !ISA_SEL & !PERIPH_SEL & !ISA_IO_SEL;
+DTACK = 'b'1;
+DTACK.OE  = ROM # RAM; /* DTACK low whenever we decode ROM, RAM or there is a BERR */
+
+A0          = LDS & !UDS; /* Remember UDS is first and LDS is second (big endian) */
+

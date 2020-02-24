@@ -1,0 +1,33 @@
+Name     bus_decode ;
+PartNo   00 ;
+Date     2/21/2020 ;
+Revision 01 ;
+Designer Engineer ;
+Company  60008009 ;
+Assembly None ;
+Location  ;
+Device   g16v8 ;
+
+/* *************** INPUT PINS *********************/
+PIN   1  = CLK  ;
+PIN   2  = FC0  ;
+PIN   3  = FC1  ;
+PIN   4  = FC2  ;
+PIN   5  = !RESET_IN  ;
+/*PIN   6  =   ;*/
+/*PIN   7  =   ;*/
+/*PIN   8  =   ;*/
+/*PIN   9  =   ;*/
+/* *************** OUTPUT PINS *********************/
+PIN   12  = !IACK;
+PIN   13  = !HALT     ;   
+PIN   14  = !RESET    ;
+/*PIN   15  =     ;*/
+/*PIN   16  =     ;*/
+/*PIN   17  =     ;*/
+/*PIN   18  =     ;*/
+/*PIN   19  =     ;*/
+
+IACK = FC0 & FC1 & FC2;
+HALT = RESET_IN;
+RESET = RESET_IN;

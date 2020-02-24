@@ -1,0 +1,47 @@
+Name     periph_decode ;
+PartNo   00 ;
+Date     3/21/2020 ;
+Revision 01 ;
+Designer Engineer ;
+Company  60008009 ;
+Assembly None ;
+Location  ;
+Device   g22v10 ;
+
+/* *************** INPUT PINS *********************/
+PIN   1  = !PERIPH_SEL  ;
+PIN   2  = RW_IN ;
+PIN   3  = A15 ;
+PIN   4  = A14 ;
+PIN   5  = A13 ;
+PIN   6  = A12 ; 
+PIN   7  = A11 ;
+PIN   8  = A10 ;
+PIN   9  = A9 ;
+PIN   10 = A8 ;
+PIN   11 = A7 ;
+PIN   13 = A6 ;
+/* *************** OUTPUT PINS *********************/
+PIN   14  = !DTACK       ;
+PIN   16  = !RTC       ;
+PIN   15  = !AUX1       ;
+PIN   17  = !M68901    ;
+PIN   18  = !DEBUG_REG ;
+PIN   19  = !YM2612    ;
+PIN   20  = !RW_OUT    ;
+PIN   21  = !BERR      ;
+PIN   22  = !AUX2      ;
+PIN   23  = !ATA     ;
+/* Base is DF0000 */
+PERIPH_REGION = !A15 & !A14 & !A13 & !A12 & !A11 & !A10 & !A9;
+M68901 =    PERIPH_SEL & PERIPH_REGION & !A8 & !A7 & !A6     ;/*DF0000 -> DF0040 */
+RTC =       PERIPH_SEL & PERIPH_REGION & !A8 & !A7 &  A6     ;/*DF0040 -> DF0080 */
+DEBUG_REG = PERIPH_SEL & PERIPH_REGION & !A8 &  A7 & !A6     ;/*DF0080 -> DF00B0 */
+ATA =       PERIPH_SEL & PERIPH_REGION & !A8 &  A7 &  A6     ;/*DF00B0 -> DF0100 */
+YM2612 =    PERIPH_SEL & PERIPH_REGION &  A8 & !A7 & !A6     ;/*DF0100 -> DF0140 */
+AUX1 =      PERIPH_SEL & PERIPH_REGION &  A8 & !A7 &  A6     ;/*DF0140 -> DF0180 */
+AUX2  =       PERIPH_SEL & PERIPH_REGION &  A8 & A7 &  !A6     ;/*DF01B0 -> DF0200 */
+RW_OUT = RW_IN;
+BERR = !PERIPH_SEL;
+DTACK = 'b'1;
+DTACK.OE = PERIPH_SEL & !M68901;
