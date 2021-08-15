@@ -43,7 +43,6 @@
 
 #define REG ((volatile uint8_t*)BASE_ADDR)
 
-#define DEBUG_REG (((volatile uint8_t*)0xDF00B0)[0])
 
 // Use to calculate baud rates
 #define CLK_MHZ 4000000
@@ -69,8 +68,7 @@ static bool transmit_ready() {
     return d & 0x80;
 }
 
-static void write_str(const char* str) {
-    //Enable transmitter
+void mfp_uart_write(const char* str) {
     write(TSR, 0x1);
     while (*str != '\0') {
         while (!transmit_ready());
@@ -80,34 +78,38 @@ static void write_str(const char* str) {
     write(TSR, 0x0);
 }
 
-void mfp_test() {
+void mfp_uart_write_char(char chr) {
+    write(TSR, 0x1);
+    while (!transmit_ready());
+    write(UDR, chr);
+    write(TSR, 0x0);
+}
+
+void mfp_uart_read(char* str, int num) {
+    
+}
+
+char mfp_uart_read_char() {
+}
+
+void mfp_init() {
     //Set vector to F0
     write(VR, 0xF0);
+}
+
+void mfp_init_uart(int baud) {
     //Enable usart related interrupts
     //write(IERA, 0x13);
     //write(IMRA, 0x13);
     // Set all inputs
     write(DDR,  0x00);
     // Set timers to 9600 (4MHz and 16 prescaler is ~26)
-    write(TADR, 13);
-    write(TBDR, 13);
+    write(TCDR, 13);
+    write(TDDR, 13);
     // 16 Prescaler
-    write(TACR, 0x3);
-    write(TBCR, 0x3);
+    write(TCDCR, 0x33);
     // Set 8, 1 stop bit, no parity, 1:1 clk
     write(UCR, 0x08);
-    //COntinuously Write Hello World
-    uint8_t count = 0;
-    uint8_t count2 = 0;
-    while (true) {
-       write_str("Hello World!\r\n");
-       count++;
-       if (!count) {
-         count2++;
-         DEBUG_REG = count2;
-       }
-        
-    }
 }
 
 

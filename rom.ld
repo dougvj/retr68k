@@ -14,8 +14,14 @@ SECTIONS
     .vector_table 0x0 : {
         *(.vector_table*)
     }
-    .reset 0x400 : AT(0x400) {
+    .reset 0x400 : {
         *(.reset*) 
+    }
+    /* RAM test is in its own section so we can verify that there is no stack
+     * that will be used 
+     */
+    .ram_test . : {
+        *(.ram_test*) 
     }
     .text . :  {
         *(.text*)
