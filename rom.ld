@@ -25,13 +25,13 @@ SECTIONS
     }
     .text . :  {
         *(.text*)
-    } 
+    }
     .rodata . : {
-        *(.rodata*) 
-    } 
+        *(.rodata*)
+    }
     .data : AT(ADDR(.rodata) + SIZEOF(.rodata)) {
         _data_start = .;
         *(.data)
         _data_end = .;
-    } > RAM 
+    } > RAM
 }

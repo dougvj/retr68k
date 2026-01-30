@@ -9,12 +9,14 @@ LD=m68k-elf-gcc
 LDFLAGS=-march=68000 -nostdlib -L/home/dougvj/x-tools/.build/m68k-elf/buildtools/lib/gcc/m68k-elf/10.2.0 -lgcc
 ASM_SRC = $(wildcard *.asm)
 C_SRC = $(wildcard *.c) $(wildcard drivers/*.c)
-C_OBJECTS = $(C_SRC:%.c=%.o) 
+C_OBJECTS = $(C_SRC:%.c=%.o)
 C_ASM_DBG = $(C_SRC:%.c=%.dbg.s)
 ASM_OBJECTS = $(ASM_SRC:%.asm=%.o)
 ASM_BLOBS = $(ASM_BLOB_SRC:%.S=%.bin)
+GIT_REV = $(shell git rev-parse --short HEAD)
 EEPROM=W29C040
 
+CFLAGS += -DGIT_REV=\"$(GIT_REV)\"
 
 
 rom_high.bin rom_low.bin: rom.bin build-util/rom-split
@@ -35,7 +37,7 @@ rom.sym: rom.elf
 rom.bin: rom.elf rom.sym
 	$(OBJCOPY) --gap-fill 0x00 --pad-to 0x100000 -O binary rom.elf rom.bin
 
-rom.elf: $(C_OBJECTS) $(ASM_OBJECTS) 
+rom.elf: $(C_OBJECTS) $(ASM_OBJECTS)
 	$(LD) $(LDFLAGS) -T rom.ld $^ -o rom.elf
 
 $(C_ASM_DBG): %.dbg.s: %.c
@@ -46,7 +48,7 @@ $(C_OBJECTS): %.o: %.c
 	$(CC) -c $^ -flto $(CFLAGS) -o $@
 
 
-$(ASM_OBJECTS): %.o: %.asm $(ASM_BLOBS) 
+$(ASM_OBJECTS): %.o: %.asm $(ASM_BLOBS)
 	$(AS) $< $(ASMFLAGS) -o $@
 
 clean:
